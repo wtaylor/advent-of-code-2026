@@ -1,0 +1,29 @@
+[tools]
+bun = "1.4.5"
+dotnet = "11.0.100"
+hyperfine = "2.0.0"
+
+[tasks.run]
+description = "Run a day/part"
+usage = '''
+arg "<day>" help="Day number, e.g. 1"
+arg "<part>" help="1 or 2"
+'''
+run = 'dotnet run src/days/Day$(printf %02d $((10#$usage_day))).cs $usage_part'
+
+[tasks.bench]
+description = "Bench a day/part (AOT build)"
+usage = '''
+arg "<day>" help="Day number, e.g. 1"
+arg "<part>" help="1 or 2"
+'''
+run = '''
+day=Day$(printf %02d $((10#$usage_day)))
+dotnet publish src/days/$day.cs -o out/$day
+hyperfine -N --warmup 3 "out/$day/$day $usage_part"
+'''
+
+[tasks.test]
+description = "Test a day"
+usage = 'arg "<day>" help="Day number, e.g. 1"'
+run = 'dotnet run src/days/Day$(printf %02d $((10#$usage_day))).cs test'

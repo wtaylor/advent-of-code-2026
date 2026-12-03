@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <!-- Each solution file declares its own Main (via shared/Runner.cs) instead of TUnit's -->
+    <NoWarn>$(NoWarn);TUnit0034</NoWarn>
+    <!-- Fixed namespace for TUnit's generated runner, so shared/Runner.cs can reference it -->
+    <RootNamespace>AdventOfCode</RootNamespace>
+  </PropertyGroup>
+  <!-- Debug only: TUnit's startup hook adds ~210 KB and some startup time to Release/AOT builds even with no tests -->
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <PackageReference Include="TUnit" Version="1.*" />
+  </ItemGroup>
+</Project>
