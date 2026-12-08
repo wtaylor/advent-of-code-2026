@@ -1,0 +1,13 @@
+{
+  "name": "advent-of-code-2026",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@effect/platform-bun": "^4.2.1",
+    "effect": "^4.2.1"
+  }
+}

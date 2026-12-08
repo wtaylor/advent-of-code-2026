@@ -9,4 +9,7 @@
   <ItemGroup Condition="'$(Configuration)' == 'Debug'">
     <PackageReference Include="TUnit" Version="1.*" />
   </ItemGroup>
+  <PropertyGroup>
+      <PublishAot>true</PublishAot>
+  </PropertyGroup>
 </Project>
